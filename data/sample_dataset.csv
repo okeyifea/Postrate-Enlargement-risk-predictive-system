@@ -1,0 +1,5 @@
+Age,PSA_Level,IPSS_Score,Nocturia,Urinary_Frequency,Weak_Stream,Family_History,BMI,Diabetes,BPH_Risk
+68,5.8,27,4,12,1,1,31.5,1,1
+54,2.2,10,1,7,0,0,25.2,0,0
+73,6.1,31,5,14,1,1,32.8,1,1
+49,1.4,6,1,6,0,0,24.4,0,0

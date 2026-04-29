@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prostate Enlargement NLP Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-layout">
+        <div class="hero-main">
+          <p class="hero-tag">Clinical Screening Support</p>
+          <h1>Prostate Enlargement Risk Predictor</h1>
+          <p class="hero-copy">
+            Enter a few symptom and screening details to get a fast estimate of prostate enlargement risk, plus practical next-step guidance tailored to the result.
+          </p>
+          <div class="hero-stats" aria-label="Screening highlights">
+            <div class="hero-stat">
+              <strong>6</strong>
+              <span>guided questions</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Instant</strong>
+              <span>risk feedback</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Clear</strong>
+              <span>care suggestions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="alert-card">
+            <span class="alert-label">Important</span>
+            <p>This is a predictive support tool, not a diagnosis.</p>
+            <p>Urinary retention, fever, severe pain, or blood in urine need urgent clinical assessment.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Patient Input</h2>
+          <p>Move through the questionnaire one prompt at a time.</p>
+        </div>
+
+        <form id="predict-form">
+          <div class="questionnaire-shell">
+            <div class="progress-row">
+              <span class="progress-copy" id="progress-copy">Question 1 of 6</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="question-step active" data-step="0">
+              <p class="question-label">1. How old are you?</p>
+              <label class="full-width">
+                <span>Age</span>
+                <input type="number" id="age" min="35" max="100" value="60" required>
+              </label>
+            </div>
+
+            <div class="question-step" data-step="1">
+              <p class="question-label">2. What are your PSA level and IPSS score?</p>
+              <div class="field-grid">
+                <label>
+                  <span>PSA level</span>
+                  <input type="number" id="psaLevel" min="0" max="20" step="0.1" value="2.5" required>
+                </label>
+                <label>
+                  <span>IPSS score</span>
+                  <input type="number" id="ipssScore" min="0" max="35" value="12" required>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-step" data-step="2">
+              <p class="question-label">3. What are your BMI and urinary frequency values?</p>
+              <div class="field-grid">
+                <label>
+                  <span>BMI</span>
+                  <input type="number" id="bmi" min="15" max="50" step="0.1" value="28" required>
+                </label>
+                <label>
+                  <span>Night-time urination episodes</span>
+                  <input type="number" id="nocturia" min="0" max="5" value="1" required>
+                </label>
+
+                <label>
+                  <span>Daytime urination per day</span>
+                  <input type="number" id="frequency" min="4" max="16" value="7" required>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-step" data-step="3">
+              <p class="question-label">4. Are you experiencing a weak urinary stream?</p>
+              <label class="full-width">
+                <span>Weak stream</span>
+                <select id="streamStrength">
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="question-step" data-step="4">
+              <p class="question-label">5. Do you have any chronic risk modifiers? (skip if not applicable)</p>
+              <div class="choice-grid">
+                <label class="checkbox-card">
+                  <input type="checkbox" id="familyHistory">
+                  <span>Family history of prostate problems</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="diabetes">
+                  <span>Diabetes or metabolic syndrome</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-step" data-step="5">
+              <p class="question-label">6. Are you experiencing any urgent warning signs right now? (skip if not applicable)</p>
+              <div class="choice-grid">
+                <label class="checkbox-card">
+                  <input type="checkbox" id="hematuria">
+                  <span>Blood in urine</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="fever">
+                  <span>Fever</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="severePain">
+                  <span>Severe pelvic or lower abdominal pain</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-nav">
+              <button type="button" class="secondary-button" id="prev-button">Previous</button>
+              <button type="button" class="primary-button" id="next-button">Next</button>
+              <button type="submit" class="primary-button hidden" id="submit-button">
+                <span class="button-spinner hidden" id="submit-spinner" aria-hidden="true"></span>
+                <span id="submit-label">Predict Risk</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Prediction Output</h2>
+          <p>Feature extraction, model estimate, and care suggestions.</p>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          Complete the questionnaire to generate the risk prediction.
+        </div>
+
+        <div class="loading-state hidden" id="loading-state" aria-live="polite">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <p>Analyzing your responses and generating the prediction...</p>
+        </div>
+
+        <div class="results hidden" id="results">
+          <div class="score-band">
+            <div>
+              <p class="kicker">Predicted Risk</p>
+              <h3 id="risk-label">Moderate</h3>
+            </div>
+            <div class="score-pill" id="score-pill">0%</div>
+          </div>
+
+          <p class="result-copy" id="risk-summary"></p>
+
+          <div class="recommendation-block">
+            <h4>Extracted Features</h4>
+            <div class="metric-list" id="feature-list"></div>
+          </div>
+
+          <div class="recommendation-block">
+            <h4>Management Strategies</h4>
+            <ul id="management-list"></ul>
+          </div>
+
+          <div class="recommendation-block">
+            <h4>When to Escalate Care</h4>
+            <ul id="escalation-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
